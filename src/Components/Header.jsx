@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { MapPin, HelpCircle, Globe, Search, AlignRight, ChevronDown, ChevronUp, ArrowLeft, ArrowRight, ChevronLeft, ChevronRight } from "lucide-react"
+import { MapPin, HelpCircle, Globe, Search, AlignRight, ChevronDown, ChevronUp, ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Star, MessageSquare } from "lucide-react"
 
 export default function EvocaPage() {
   const [activeTab, setActiveTab] = useState("loan")
@@ -16,6 +16,9 @@ export default function EvocaPage() {
   const [haveCurrency, setHaveCurrency] = useState("AMD")
   const [wantCurrency, setWantCurrency] = useState("USD")
 
+  // Ակնարկների սլայդերի վիճակը
+  const [activeTestimonial, setActiveTestimonial] = useState(4)
+
   // Կորպուսների նկարները և մեջի նկարները
   const laptopBodySrc = "https://www.evoca.am/img/macbook.png"
   const laptopInnerSrc = "https://www.evoca.am/images-cache/banners/1/16170067683633/485x304.jpg"
@@ -26,6 +29,80 @@ export default function EvocaPage() {
     { code: "USD", flag: "🇺🇸", buy: 357, sell: 361 },
     { code: "EUR", flag: "🇪🇺", buy: 384, sell: 394 },
     { code: "RUB", flag: "🇷🇺", buy: 4.17, sell: 4.35 },
+  ]
+
+  const testimonials = [
+    {
+      quotePrefix: "Բանկ, որն իր ծառայությունների արագությամբ ու թվային լուծումներով միշտ քայլ է պահում ժամանակի հետ՝ ",
+      highlight: "Evocabank",
+      quoteSuffix: "-ը դարձավ իմ ամենօրյա ընտրությունը:",
+      author: "Արմեն Պետրոսյան",
+      role: "ՏՏ ոլորտի մասնագետ, բլոգեր",
+    },
+    {
+      quotePrefix: "Հարմարավետ հավելված, արագ սպասարկում և թափանցիկ պայմաններ. ",
+      highlight: "Evocabank",
+      quoteSuffix: "-ի հետ աշխատելը միշտ հեշտ ու վստահելի է:",
+      author: "Մարիամ Գրիգորյան",
+      role: "Ձեռներեց, բրենդի հիմնադիր",
+    },
+    {
+      quotePrefix: "Նորարար գաղափարներն ու մարդակենտրոն մոտեցումը ",
+      highlight: "Evocabank",
+      quoteSuffix: "-ին առանձնացնում են հայկական բանկային շուկայում:",
+      author: "Դավիթ Սարգսյան",
+      role: "Մարքեթինգի խորհրդատու",
+    },
+    {
+      quotePrefix: "Առանց ավելորդ քաշքշուկների, օնլայն ու արագ՝ ",
+      highlight: "Evocabank",
+      quoteSuffix: "-ը խնայում է ամենակարևոր ռեսուրսը՝ ժամանակը:",
+      author: "Նարե Հակոբյան",
+      role: "Բովանդակության ստեղծող",
+    },
+    {
+      quotePrefix: "Բանկ, որ իր ռեբրենդինգի շքեղ միջոցառմամբ ու աշխատանքային ձևաչափով բանկային ոլորտում ամրապնդեց որակ և ճաշակ թելադրեց. ",
+      highlight: "Evocabank",
+      quoteSuffix: "-ն առաջին իսկ վայրկյանից ստիպեց նորովի և ժամանակակից հայացքով",
+      author: "Կամո Թովմասյան",
+      role: "KAMOBLOG մեդիա-հարթակի հիմնադիր, influencer",
+    },
+  ]
+
+  const currentTestimonial = testimonials[activeTestimonial] || testimonials[4]
+
+  const aboutLinks = [
+    "Մեր մասին",
+    "Ղեկավարություն",
+    "Բաժնետերեր",
+    "Հաշվետվություններ",
+    "Իրավական ակտեր",
+    "Սակագներ",
+    "Օտարվող գույք",
+    "Կառուցապատողներ",
+    "Գործընկեր ավտոսրահներ",
+    "Սակագների արխիվ",
+  ]
+
+  const usefulLinks = [
+    "Հաճախորդի իրավունքները (Բողոքի ներկայացման կանոններ)",
+    "Հաճախորդի ռեզիդենտության չափանիշներ",
+    "Կարգավորում",
+    "Գաղտնիության քաղաքականություն",
+    "Ֆին. հաշտարար",
+    "Ֆինանսական հանցագործությունների կանխարգելում",
+    "Հղումներ Բանկի քարտապանների համար",
+  ]
+
+  const otherLinks = [
+    "EvocaONLINE",
+    "Պահատուփեր",
+    "Հաճախ տրվող հարցեր",
+    "Հայտարարություններ",
+    "Dibrary",
+    "Բուկլետներ",
+    "Հետադարձ կապ",
+    "Կայքի քարտեզ",
   ]
 
   const getRateValue = (code, side) => {
@@ -1019,9 +1096,6 @@ export default function EvocaPage() {
                 alt="Yerevan Map"
                 className="w-full h-full object-contain rounded-xl"
               />
-              <div className="w-12 h-12 rounded-full bg-[#6200ea] text-white font-bold text-lg flex items-center justify-center shadow-lg">
-                
-              </div>
             </div>
 
             <button
@@ -1034,6 +1108,281 @@ export default function EvocaPage() {
           </div>
         </div>
       </section>
+
+      {/* TESTIMONIALS SECTION */}
+      <section className="relative bg-[#f7f2fc] px-10 py-24 overflow-hidden">
+        {/* Ձախ վերին ձեռքի նկար */}
+        <img
+          src="https://www.evoca.am/img/reviews/hand2.png"
+          alt="Testimonial Left Hand"
+          className="hidden md:block absolute top-6 left-[18%] w-28 h-auto object-contain pointer-events-none select-none"
+        />
+
+        {/* Աջ վերին ձեռքի նկար */}
+        <img
+          src="https://www.evoca.am/img/reviews/hand1.png"
+          alt="Testimonial Right Hand"
+          className="hidden md:block absolute top-14 right-[18%] w-28 h-auto object-contain pointer-events-none select-none"
+        />
+
+        {/* Ձախ ներքևի մանուշակագույն ալիքավոր դեկոր */}
+        <svg
+          viewBox="0 0 28 90"
+          className="hidden sm:block absolute bottom-20 left-[23%] w-5 h-16 text-[#8b3dff] pointer-events-none"
+          fill="none"
+        >
+          <path
+            d="M14 4 L22 14 L6 26 L22 38 L6 50 L22 62 L6 74 L14 84"
+            stroke="currentColor"
+            strokeWidth="4.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+
+        {/* Աջ ներքևի վարդագույն/մանուշակագույն ալիքավոր դեկոր */}
+        <svg
+          viewBox="0 0 28 90"
+          className="hidden sm:block absolute bottom-16 right-[21%] w-5 h-16 text-[#e01ee8] pointer-events-none"
+          fill="none"
+        >
+          <path
+            d="M14 4 L22 14 L6 26 L22 38 L6 50 L22 62 L6 74 L14 84"
+            stroke="currentColor"
+            strokeWidth="4.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+
+        <div className="max-w-[780px] mx-auto text-center relative z-10">
+          {/* 5 դեղին աստղ */}
+          <div className="flex items-center justify-center gap-2.5 mb-7">
+            {[...Array(5)].map((_, idx) => (
+              <Star
+                key={idx}
+                className="w-7 h-7 fill-[#f5d000] text-[#f5d000]"
+              />
+            ))}
+          </div>
+
+          {/* Մեջբերում և չակերտներ */}
+          <div className="relative px-10">
+            <span
+              aria-hidden="true"
+              className="hidden sm:inline-block absolute -top-2 left-0 text-3xl font-black text-[#6200ea] select-none"
+            >
+              “
+            </span>
+
+            <p className="text-[17px] leading-[1.75] text-[#222222] font-normal">
+              {currentTestimonial.quotePrefix}
+              <span className="text-[#6200ea] underline underline-offset-2 font-medium">
+                {currentTestimonial.highlight}
+              </span>
+              {currentTestimonial.quoteSuffix}
+            </p>
+
+            <span
+              aria-hidden="true"
+              className="hidden sm:inline-block absolute bottom-1 right-0 text-3xl font-black text-[#6200ea] select-none"
+            >
+              ”
+            </span>
+          </div>
+
+          {/* Հեղինակ */}
+          <div className="mt-8">
+            <p className="text-sm font-bold text-[#222222]">
+              {currentTestimonial.author}
+            </p>
+            <p className="text-xs text-gray-500 mt-1">
+              {currentTestimonial.role}
+            </p>
+          </div>
+
+          {/* Կետային ինդիկատորներ */}
+          <div className="flex items-center justify-center gap-3 mt-9">
+            {testimonials.map((_, idx) => (
+              <button
+                key={idx}
+                type="button"
+                onClick={() => setActiveTestimonial(idx)}
+                aria-label={`Testimonial ${idx + 1}`}
+                className={`w-2.5 h-2.5 rounded-full cursor-pointer transition-colors ${
+                  activeTestimonial === idx ? "bg-[#6200ea]" : "bg-gray-300 hover:bg-gray-400"
+                }`}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* BOTTOM TIMESTAMP BAR */}
+      <div className="bg-white px-8 py-4 flex justify-end">
+        <span className="text-xs text-gray-500">
+          Թարմացվել է՝ 14/12/2026 10:41
+        </span>
+      </div>
+
+      {/* FOOTER */}
+      <footer className="bg-white border-t border-gray-100">
+        <div className="max-w-[1260px] mx-auto px-10 py-14 grid grid-cols-1 md:grid-cols-[1.1fr_1fr_1.2fr_1fr_1.1fr] gap-10 text-xs">
+          {/* Սյուն 1՝ Լոգո, հասցե, վերահսկում և ITA */}
+          <div className="flex flex-col justify-between gap-6">
+            <div>
+              <div className="text-2xl font-extrabold tracking-tight text-[#222222] mb-6">
+                <img src="data:image/png;base64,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" alt="" srcset="" />
+              </div>
+
+              <p className="text-gray-600 leading-relaxed mb-5">
+                ք. Երևան, 0010,
+                <br />
+                Հանրապետության 44/2
+              </p>
+
+              <p className="font-bold text-[#222222] leading-relaxed mb-4">
+                Evocabank-ը վերահսկվում է Հայաստանի Հանրապետության Կենտրոնական բանկի կողմից
+              </p>
+
+              <p className="text-[11px] text-gray-400 mb-6">
+                1990 - 2026, © ԲՈԼՈՐ ԻՐԱՎՈՒՆՔՆԵՐԸ ՊԱՇՏՊԱՆՎԱԾ ԵՆ
+              </p>
+
+              <div className="inline-flex flex-col items-center text-gray-500">
+                <img
+                  src="https://www.evoca.am/img/temp/ita-logo.svg"
+                  alt="ITA International Technical Alliance"
+                  className="max-h-14 w-auto object-contain mb-1"
+                />
+                <span className="text-[9px] tracking-wider uppercase text-gray-400">
+                  INTERNATIONAL TECHNICAL ALLIANCE
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Սյուն 2՝ Բանկի մասին */}
+          <div>
+            <h3 className="text-sm font-bold text-[#222222] mb-5">
+              Բանկի մասին
+            </h3>
+            <ul className="space-y-3 text-gray-600">
+              {aboutLinks.map((item) => (
+                <li key={item}>
+                  <a href="#about" className="hover:text-[#6200ea] transition-colors">
+                    {item}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Սյուն 3՝ Օգտակար հղումներ */}
+          <div>
+            <h3 className="text-sm font-bold text-[#222222] mb-5">
+              Օգտակար հղումներ
+            </h3>
+            <ul className="space-y-3.5 text-gray-600">
+              {usefulLinks.map((item) => (
+                <li key={item} className="leading-relaxed">
+                  <a href="#useful" className="hover:text-[#6200ea] transition-colors">
+                    {item}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Սյուն 4՝ Այլ հղումներ */}
+          <div>
+            <h3 className="text-sm font-bold text-[#222222] mb-5">
+              Այլ հղումներ
+            </h3>
+            <ul className="space-y-3 text-gray-600">
+              {otherLinks.map((item) => (
+                <li key={item}>
+                  <a href="#other" className="hover:text-[#6200ea] transition-colors">
+                    {item}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Սյուն 5՝ Սոց. ցանցեր, App Store / Google Play, կապ */}
+          <div className="flex flex-col gap-5">
+            <div className="flex items-center gap-5 text-gray-400 font-bold text-sm">
+              <a href="#facebook" className="hover:text-[#6200ea] transition-colors">f</a>
+              <a href="#instagram" className="hover:text-[#6200ea] transition-colors">◎</a>
+              <a href="#youtube" className="hover:text-[#6200ea] transition-colors">▶</a>
+              <a href="#linkedin" className="hover:text-[#6200ea] transition-colors">in</a>
+            </div>
+
+            <div className="flex items-center gap-2.5">
+              <div className="bg-black text-white rounded-md px-3 py-1.5 cursor-pointer">
+                <p className="text-[8px] text-gray-300 leading-none">Download on the</p>
+                <p className="text-xs font-semibold leading-tight mt-0.5">App Store</p>
+              </div>
+              <div className="bg-black text-white rounded-md px-3 py-1.5 cursor-pointer">
+                <p className="text-[8px] text-gray-300 leading-none">GET IT ON</p>
+                <p className="text-xs font-semibold leading-tight mt-0.5">Google Play</p>
+              </div>
+            </div>
+
+            <div className="space-y-3.5 text-[#6200ea] font-medium pt-1">
+              <div>
+                <a href="#addresses" className="hover:underline leading-relaxed block">
+                  Բանկի հասցեները և աշխատաժամերը
+                </a>
+              </div>
+              <div>
+                <a href="#contact" className="hover:underline block">
+                  Կապ մեզ հետ
+                </a>
+              </div>
+              <div>
+                <a href="tel:+37410605555" className="hover:underline block">
+                  +374 10 605555
+                </a>
+              </div>
+              <div>
+                <a href="tel:8444" className="hover:underline block">
+                  8444
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Ներքևի իրավական ծանուցում և լոգոներ */}
+        <div className="bg-[#f4f4f6] px-10 py-6">
+          <div className="max-w-[1260px] mx-auto flex flex-col lg:flex-row items-center justify-between gap-6">
+            <p className="text-[10px] text-gray-500 leading-relaxed max-w-[650px]">
+              Հարգելի՛ այցելու, Կայքի որևէ տեղեկատվության վերաբերյալ տարբեր լեզուներում անհամապատասխանություն, ինչպես նաև ռուսերեն և անգլերեն լեզուներում ոչ ամբողջական նյութ տեսնելու դեպքում խնդրում ենք առաջնորդվել հայերեն տարբերակով։ «Էվոկաբանկ» ԲԲԸ-ն պատասխանատվություն չի կրում իր ինտերնետային կայքում հղված այլ անձանց ինտերնետային կայքերի բովանդակության ստուգության և արժանահավատության, այնտեղ տեղադրված գովազդների, ինչպես նաև երրորդ անձանց կողմից այդ կայքերում տեղադրված տեղեկատվության օգտագործման հնարավոր հետևանքների համար։
+            </p>
+
+            <div className="flex flex-wrap items-center gap-5 shrink-0">
+              <img src="https://www.evoca.am/img/temp/partners/partner-1.png" alt="Partner Logo 1" className="max-h-7 w-auto object-contain opacity-80" />
+              <img src="https://www.evoca.am/img/temp/partners/partner-2.png" alt="Partner Logo 2" className="max-h-7 w-auto object-contain opacity-80" />
+              <img src="https://www.evoca.am/img/temp/partners/partner-6.png" alt="fininfo" className="max-h-7 w-auto object-contain opacity-80" />
+              <img src="https://www.evoca.am/img/temp/partners/partner-3.png" alt="abcfinance.am" className="max-h-7 w-auto object-contain opacity-80" />
+              <img src="https://www.evoca.am/img/temp/partners/partner-3.png" alt="Partner Logo 5" className="max-h-7 w-auto object-contain opacity-80" />
+              <img src="https://www.evoca.am/img/temp/partners/partner-3.png" alt="arca" className="max-h-7 w-auto object-contain opacity-80" />
+              <img src="https://www.evoca.am/img/temp/partners/partner-7.png" alt="ACRA credit bureau" className="max-h-7 w-auto object-contain opacity-80" />
+            </div>
+          </div>
+        </div>
+
+        {/* Ներքևի աջ չաթի լողացող կոճակ */}
+        <button
+          type="button"
+          className="fixed bottom-4 right-5 z-40 inline-flex items-center gap-2.5 bg-[#8f3dff] hover:bg-[#7b28f5] text-white text-xs font-semibold px-5 py-3 rounded-xl shadow-lg cursor-pointer transition-colors"
+        >
+          <MessageSquare className="w-4 h-4 fill-white" />
+          <span>Գրեք մեզ, մենք օնլայն ենք !</span>
+        </button>
+      </footer>
     </div>
   )
 }
